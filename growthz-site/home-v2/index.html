@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/brand/growthz-icon.png">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body class="is-loading">
@@ -16,7 +17,7 @@
 <!-- ============ INTRO LOADER ============ -->
 <div class="loader" aria-hidden="true">
   <div class="loader__inner">
-    <svg class="loader__z" viewBox="2.6 2.6 22.8 24.8"><path d="M5 5h17L6 25h17" fill="none" stroke="url(#gz-grad)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <img class="loader__logo" src="assets/brand/growthz-icon.png" alt="growthZ.ai">
     <span class="loader__count"><span class="loader__num">0</span>%</span>
   </div>
   <div class="loader__panel"></div>
@@ -27,8 +28,9 @@
 <!-- ============ HEADER ============ -->
 <header class="nav" data-nav>
   <div class="nav__bar container">
-    <a href="#" class="logo" aria-label="growthZ.ai home">
-      <span>growth</span><svg class="logo__z" viewBox="2.6 2.6 22.8 24.8" aria-hidden="true"><path d="M5 5h17L6 25h17" fill="none" stroke="url(#gz-grad)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>.ai</span>
+    <a href="#" class="logo logo--adaptive" aria-label="growthZ.ai home">
+      <img class="logo__img logo__img--dark" src="assets/brand/growthz-logo-dark.png" alt="growthZ.ai">
+      <img class="logo__img logo__img--light" src="assets/brand/growthz-logo-light.png" alt="growthZ.ai">
     </a>
     <nav class="nav__menu" aria-label="Primary">
       <button class="nav__trigger" data-menu="products" aria-expanded="false">Products <svg class="ic ic--xs"><use href="#i-chevron-down"/></svg></button>
@@ -52,16 +54,16 @@
         <div class="mega__cols">
           <div class="mega__group">
             <p class="eyebrow"><i class="dot dot--blue"></i>Create</p>
-            <a class="mega__item" href="#"><span class="tile tile--blue"><svg class="ic"><use href="#i-pen-line"/></svg></span><span><small>Genius</small><b>Generative ad copy</b></span></a>
-            <a class="mega__item" href="#"><span class="tile tile--violet"><svg class="ic"><use href="#i-image"/></svg></span><span><small>Rainbow</small><b>Image generation</b></span></a>
-            <a class="mega__item" href="#"><span class="tile tile--coral"><svg class="ic"><use href="#i-clapperboard"/></svg></span><span><small>Opus</small><b>Video generation</b></span></a>
+            <a class="mega__item" href="#"><span class="p-ic"><img src="assets/products/genius.png" alt="Genius"></span><span><small>Genius</small><b>Generative ad copy</b></span></a>
+            <a class="mega__item" href="#"><span class="p-ic"><img src="assets/products/rainbow.png" alt="Rainbow"></span><span><small>Rainbow</small><b>Image generation</b></span></a>
+            <a class="mega__item" href="#"><span class="p-ic"><img src="assets/products/opus.png" alt="Opus"></span><span><small>Opus</small><b>Video generation</b></span></a>
           </div>
           <div class="mega__group">
             <p class="eyebrow"><i class="dot dot--green"></i>Run</p>
-            <a class="mega__item" href="#"><span class="tile tile--green"><svg class="ic"><use href="#i-rocket"/></svg></span><span><small>Wildcard</small><b>Campaign launch</b></span></a>
-            <a class="mega__item" href="#"><span class="tile tile--teal"><svg class="ic"><use href="#i-repeat-2"/></svg></span><span><small>Thrive</small><b>Always-on automation</b></span></a>
+            <a class="mega__item" href="#"><span class="p-ic"><img src="assets/products/wildcard.png" alt="Wildcard"></span><span><small>Wildcard</small><b>Campaign launch</b></span></a>
+            <a class="mega__item" href="#"><span class="p-ic"><img src="assets/products/thrive.png" alt="Thrive"></span><span><small>Thrive</small><b>Always-on automation</b></span></a>
             <p class="eyebrow mega__sub"><i class="dot dot--amber"></i>Measure</p>
-            <a class="mega__item" href="#"><span class="tile tile--amber"><svg class="ic"><use href="#i-gauge"/></svg></span><span><small>Hawkeye</small><b>All-in-one dashboard</b></span></a>
+            <a class="mega__item" href="#"><span class="p-ic"><img src="assets/products/hawkeye.png" alt="Hawkeye"></span><span><small>Hawkeye</small><b>All-in-one dashboard</b></span></a>
           </div>
           <a class="mega__feature" href="#creative">
             <span class="eyebrow eyebrow--light"><i class="dot dot--violet"></i>On their own</span>
@@ -164,7 +166,7 @@
       <div class="window__chrome"><i></i><i></i><i></i><span class="window__url"><svg class="ic ic--xs"><use href="#i-lock"/></svg>app.growthz.ai/hawkeye</span></div>
       <div class="window__body">
         <aside class="app-side">
-          <span class="app-side__logo"><svg viewBox="2.6 2.6 22.8 24.8"><path d="M5 5h17L6 25h17" fill="none" stroke="url(#gz-grad)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="app-side__logo"><img src="assets/brand/growthz-icon.png" alt="growthZ.ai"></span>
           <span class="app-side__i is-on"><svg class="ic"><use href="#i-gauge"/></svg></span>
           <span class="app-side__i"><svg class="ic"><use href="#i-pen-line"/></svg></span>
           <span class="app-side__i"><svg class="ic"><use href="#i-image"/></svg></span>
@@ -204,12 +206,12 @@
 
     <!-- Floating cards -->
     <div class="float float--genius" data-float="-60">
-      <div class="float__head"><span class="tile tile--blue tile--sm"><svg class="ic ic--sm"><use href="#i-pen-line"/></svg></span><span><small>Genius</small><b>Headline variant</b></span><span class="score">92</span></div>
+      <div class="float__head"><span class="p-ic p-ic--sm"><img src="assets/products/genius.png" alt="Genius"></span><span><small>Genius</small><b>Headline variant</b></span><span class="score">92</span></div>
       <p class="type-line"><span data-type="Skin that keeps up with you. 30% off this week only."></span><i class="caret"></i></p>
       <div class="float__chips"><span>Tone · Bold</span><span>Women 25–40</span></div>
     </div>
     <div class="float float--rainbow" data-float="-110">
-      <div class="float__head"><span class="tile tile--violet tile--sm"><svg class="ic ic--sm"><use href="#i-image"/></svg></span><span><small>Rainbow</small><b>3 sizes, on brand</b></span></div>
+      <div class="float__head"><span class="p-ic p-ic--sm"><img src="assets/products/rainbow.png" alt="Rainbow"></span><span><small>Rainbow</small><b>3 sizes, on brand</b></span></div>
       <div class="mini-creatives">
         <div class="cr cr--sq"><span>30%<br>off</span></div>
         <div class="cr cr--45"><span>Glow<br>serum</span></div>
@@ -293,15 +295,15 @@
         <circle class="core-ring r2" cx="600" cy="280" r="150" fill="none" stroke="#7E8CFF" stroke-opacity=".12"/>
       </svg>
 
-      <div class="fnode fnode--l" style="--x:3%;--y:12.5%"><span class="tile tile--blue"><svg class="ic"><use href="#i-pen-line"/></svg></span><span><small>Genius</small><b>Ad copy</b></span></div>
-      <div class="fnode fnode--l" style="--x:3%;--y:27.5%"><span class="tile tile--violet"><svg class="ic"><use href="#i-image"/></svg></span><span><small>Rainbow</small><b>Images</b></span></div>
-      <div class="fnode fnode--l" style="--x:3%;--y:42.5%"><span class="tile tile--coral"><svg class="ic"><use href="#i-clapperboard"/></svg></span><span><small>Opus</small><b>Video</b></span></div>
-      <div class="fnode fnode--l" style="--x:3%;--y:57.5%"><span class="tile tile--green"><svg class="ic"><use href="#i-rocket"/></svg></span><span><small>Wildcard</small><b>Launch</b></span></div>
-      <div class="fnode fnode--l" style="--x:3%;--y:72.5%"><span class="tile tile--teal"><svg class="ic"><use href="#i-repeat-2"/></svg></span><span><small>Thrive</small><b>Automation</b></span></div>
-      <div class="fnode fnode--l" style="--x:3%;--y:87.5%"><span class="tile tile--amber"><svg class="ic"><use href="#i-gauge"/></svg></span><span><small>Hawkeye</small><b>Dashboard</b></span></div>
+      <div class="fnode fnode--l" style="--x:3%;--y:12.5%"><span class="p-ic p-ic--md"><img src="assets/products/genius.png" alt="Genius"></span><span><small>Genius</small><b>Ad copy</b></span></div>
+      <div class="fnode fnode--l" style="--x:3%;--y:27.5%"><span class="p-ic p-ic--md"><img src="assets/products/rainbow.png" alt="Rainbow"></span><span><small>Rainbow</small><b>Images</b></span></div>
+      <div class="fnode fnode--l" style="--x:3%;--y:42.5%"><span class="p-ic p-ic--md"><img src="assets/products/opus.png" alt="Opus"></span><span><small>Opus</small><b>Video</b></span></div>
+      <div class="fnode fnode--l" style="--x:3%;--y:57.5%"><span class="p-ic p-ic--md"><img src="assets/products/wildcard.png" alt="Wildcard"></span><span><small>Wildcard</small><b>Launch</b></span></div>
+      <div class="fnode fnode--l" style="--x:3%;--y:72.5%"><span class="p-ic p-ic--md"><img src="assets/products/thrive.png" alt="Thrive"></span><span><small>Thrive</small><b>Automation</b></span></div>
+      <div class="fnode fnode--l" style="--x:3%;--y:87.5%"><span class="p-ic p-ic--md"><img src="assets/products/hawkeye.png" alt="Hawkeye"></span><span><small>Hawkeye</small><b>Dashboard</b></span></div>
 
       <div class="core" style="--x:50%;--y:50%">
-        <div class="core__orb"><svg class="ic ic--lg"><use href="#i-brain-circuit"/></svg></div>
+        <div class="core__orb"><img src="assets/brand/growthz-icon.png" alt="growthZ brain"></div>
         <b>growthZ brain</b>
         <span>brand · audience · performance memory</span>
       </div>
@@ -327,14 +329,14 @@
     <div class="explorer__grid">
       <div class="explorer__list" role="tablist" aria-label="Products">
         <p class="explorer__group"><i class="dot dot--blue"></i>Create</p>
-        <button class="xitem is-active" role="tab" aria-selected="true" data-ex="genius"><span class="tile tile--blue"><svg class="ic"><use href="#i-pen-line"/></svg></span><span class="xitem__txt"><small>Genius</small><b>Generative ad copy</b><span>Headlines, primary text and CTAs — scored before you spend.</span></span><svg class="ic ic--sm xitem__arrow"><use href="#i-arrow-right"/></svg><i class="xitem__bar"></i></button>
-        <button class="xitem" role="tab" aria-selected="false" data-ex="rainbow"><span class="tile tile--violet"><svg class="ic"><use href="#i-image"/></svg></span><span class="xitem__txt"><small>Rainbow</small><b>Image generation</b><span>Every size, every channel, on brand. Also sold standalone.</span></span><svg class="ic ic--sm xitem__arrow"><use href="#i-arrow-right"/></svg><i class="xitem__bar"></i></button>
-        <button class="xitem" role="tab" aria-selected="false" data-ex="opus"><span class="tile tile--coral"><svg class="ic"><use href="#i-clapperboard"/></svg></span><span class="xitem__txt"><small>Opus</small><b>Video generation</b><span>Reels, Shorts and TikTok cuts from your winning statics.</span></span><svg class="ic ic--sm xitem__arrow"><use href="#i-arrow-right"/></svg><i class="xitem__bar"></i></button>
+        <button class="xitem is-active" role="tab" aria-selected="true" data-ex="genius"><span class="p-ic"><img src="assets/products/genius.png" alt="Genius"></span><span class="xitem__txt"><small>Genius</small><b>Generative ad copy</b><span>Headlines, primary text and CTAs — scored before you spend.</span></span><svg class="ic ic--sm xitem__arrow"><use href="#i-arrow-right"/></svg><i class="xitem__bar"></i></button>
+        <button class="xitem" role="tab" aria-selected="false" data-ex="rainbow"><span class="p-ic"><img src="assets/products/rainbow.png" alt="Rainbow"></span><span class="xitem__txt"><small>Rainbow</small><b>Image generation</b><span>Every size, every channel, on brand. Also sold standalone.</span></span><svg class="ic ic--sm xitem__arrow"><use href="#i-arrow-right"/></svg><i class="xitem__bar"></i></button>
+        <button class="xitem" role="tab" aria-selected="false" data-ex="opus"><span class="p-ic"><img src="assets/products/opus.png" alt="Opus"></span><span class="xitem__txt"><small>Opus</small><b>Video generation</b><span>Reels, Shorts and TikTok cuts from your winning statics.</span></span><svg class="ic ic--sm xitem__arrow"><use href="#i-arrow-right"/></svg><i class="xitem__bar"></i></button>
         <p class="explorer__group"><i class="dot dot--green"></i>Run</p>
-        <button class="xitem" role="tab" aria-selected="false" data-ex="wildcard"><span class="tile tile--green"><svg class="ic"><use href="#i-rocket"/></svg></span><span class="xitem__txt"><small>Wildcard</small><b>Campaign launch</b><span>Builds structure, sets budget and launches across channels in one go.</span></span><svg class="ic ic--sm xitem__arrow"><use href="#i-arrow-right"/></svg><i class="xitem__bar"></i></button>
-        <button class="xitem" role="tab" aria-selected="false" data-ex="thrive"><span class="tile tile--teal"><svg class="ic"><use href="#i-repeat-2"/></svg></span><span class="xitem__txt"><small>Thrive</small><b>Always-on automation</b><span>Rules and agents that pause the tired, push the winners — and ask first.</span></span><svg class="ic ic--sm xitem__arrow"><use href="#i-arrow-right"/></svg><i class="xitem__bar"></i></button>
+        <button class="xitem" role="tab" aria-selected="false" data-ex="wildcard"><span class="p-ic"><img src="assets/products/wildcard.png" alt="Wildcard"></span><span class="xitem__txt"><small>Wildcard</small><b>Campaign launch</b><span>Builds structure, sets budget and launches across channels in one go.</span></span><svg class="ic ic--sm xitem__arrow"><use href="#i-arrow-right"/></svg><i class="xitem__bar"></i></button>
+        <button class="xitem" role="tab" aria-selected="false" data-ex="thrive"><span class="p-ic"><img src="assets/products/thrive.png" alt="Thrive"></span><span class="xitem__txt"><small>Thrive</small><b>Always-on automation</b><span>Rules and agents that pause the tired, push the winners — and ask first.</span></span><svg class="ic ic--sm xitem__arrow"><use href="#i-arrow-right"/></svg><i class="xitem__bar"></i></button>
         <p class="explorer__group"><i class="dot dot--amber"></i>Measure</p>
-        <button class="xitem" role="tab" aria-selected="false" data-ex="hawkeye"><span class="tile tile--amber"><svg class="ic"><use href="#i-gauge"/></svg></span><span class="xitem__txt"><small>Hawkeye</small><b>All-in-one dashboard</b><span>Spend, ROAS and revenue, scored from campaign up to portfolio.</span></span><svg class="ic ic--sm xitem__arrow"><use href="#i-arrow-right"/></svg><i class="xitem__bar"></i></button>
+        <button class="xitem" role="tab" aria-selected="false" data-ex="hawkeye"><span class="p-ic"><img src="assets/products/hawkeye.png" alt="Hawkeye"></span><span class="xitem__txt"><small>Hawkeye</small><b>All-in-one dashboard</b><span>Spend, ROAS and revenue, scored from campaign up to portfolio.</span></span><svg class="ic ic--sm xitem__arrow"><use href="#i-arrow-right"/></svg><i class="xitem__bar"></i></button>
       </div>
 
       <div class="explorer__stage">
@@ -368,7 +370,7 @@
           <div class="demo" data-demo="opus" role="tabpanel">
             <div class="demo__head"><span class="mono">Opus · 15 s reel</span><span class="pill pill--coral">Reels · Shorts · TikTok</span></div>
             <div class="opus">
-              <div class="phone"><div class="phone__screen"><span class="phone__cap">Your 7am glow,<br><b>bottled.</b></span><i class="phone__orb"></i><span class="phone__play"><svg class="ic ic--sm ic--fill"><use href="#i-play"/></svg></span></div></div>
+              <div class="phone"><div class="phone__screen"><video class="phone__video" src="assets/creatives/lume-reel.mp4" poster="assets/creatives/lume-9x16.jpg" autoplay loop muted playsinline></video><span class="phone__cap">Your 7am glow,<br><b>bottled.</b></span><span class="phone__play"><svg class="ic ic--sm ic--fill"><use href="#i-play"/></svg></span></div></div>
               <div class="timeline">
                 <div class="timeline__row"><span class="seg seg--hook">Hook<small>0–3 s</small></span><span class="seg seg--prod">Product<small>3–9 s</small></span><span class="seg seg--cta">CTA<small>9–15 s</small></span></div>
                 <div class="timeline__wave"><i class="playhead"></i></div>
@@ -439,7 +441,7 @@
     </div>
     <div class="creative__grid">
       <article class="gen gen--image" data-reveal>
-        <div class="gen__top"><span class="tile tile--violet"><svg class="ic"><use href="#i-image"/></svg></span><span><small>Rainbow</small><b>Image generation</b></span></div>
+        <div class="gen__top"><span class="p-ic"><img src="assets/products/rainbow.png" alt="Rainbow"></span><span><small>Rainbow</small><b>Image generation</b></span></div>
         <div class="prompt"><svg class="ic ic--sm"><use href="#i-wand-sparkles"/></svg><span class="prompt__text" data-prompt="Summer launch for a skincare brand — bold, warm, on brand"></span><i class="caret"></i><span class="prompt__go"><svg class="ic ic--sm"><use href="#i-send"/></svg></span></div>
         <div class="gen__out gen__out--img">
           <div class="ad ad--a"><span class="ad__brand">lumé</span><b>Glow,<br>on repeat.</b><i class="ad__shape"></i><span class="ad__size">1:1</span></div>
@@ -450,15 +452,20 @@
         <ul class="ticks"><li><svg class="ic ic--sm"><use href="#i-check"/></svg>Every size for every channel</li><li><svg class="ic ic--sm"><use href="#i-check"/></svg>Your fonts, colours and logo</li><li><svg class="ic ic--sm"><use href="#i-check"/></svg>Variants from winning ads</li></ul>
       </article>
       <article class="gen gen--video" data-reveal>
-        <div class="gen__top"><span class="tile tile--coral"><svg class="ic"><use href="#i-clapperboard"/></svg></span><span><small>Opus</small><b>Video generation</b></span></div>
+        <div class="gen__top"><span class="p-ic"><img src="assets/products/opus.png" alt="Opus"></span><span><small>Opus</small><b>Video generation</b></span></div>
         <div class="prompt"><svg class="ic ic--sm"><use href="#i-wand-sparkles"/></svg><span class="prompt__text" data-prompt="Turn our best static into a 15 s Reel with captions"></span><i class="caret"></i><span class="prompt__go"><svg class="ic ic--sm"><use href="#i-send"/></svg></span></div>
         <div class="gen__out gen__out--vid">
-          <div class="reel"><div class="reel__frames"><span class="rf rf1">Your 7am glow,</span><span class="rf rf2">bottled.</span><span class="rf rf3">Shop the edit →</span></div><i class="reel__orb"></i><div class="reel__bar"><i></i></div></div>
-          <div class="reel-side">
-            <div class="reel-chip"><svg class="ic ic--sm"><use href="#i-film"/></svg>9:16 · 15 s</div>
-            <div class="reel-chip"><span class="bl-tile bl-tile--xs"><svg class="bl"><use href="#b-instagram"/></svg></span>Reels</div>
-            <div class="reel-chip"><span class="bl-tile bl-tile--xs"><svg class="bl"><use href="#b-youtube"/></svg></span>Shorts</div>
-            <div class="reel-chip"><span class="bl-tile bl-tile--xs"><svg class="bl"><use href="#b-tiktok"/></svg></span>TikTok</div>
+          <div class="reel">
+            <video class="reel__video" src="assets/creatives/lume-reel.mp4" poster="assets/creatives/lume-1x1.jpg" autoplay loop muted playsinline></video>
+            <span class="ad__brand reel__brand">lumé</span>
+            <span class="ad__size">1:1 · 8 s</span>
+            <div class="reel__frames"><span class="rf rf1">Your 7am glow,</span><span class="rf rf2">bottled.</span><span class="rf rf3">Shop the edit →</span></div>
+            <div class="reel-side">
+              <div class="reel-chip"><span class="bl-tile bl-tile--xs"><svg class="bl"><use href="#b-instagram"/></svg></span>Reels</div>
+              <div class="reel-chip"><span class="bl-tile bl-tile--xs"><svg class="bl"><use href="#b-youtube"/></svg></span>Shorts</div>
+              <div class="reel-chip"><span class="bl-tile bl-tile--xs"><svg class="bl"><use href="#b-tiktok"/></svg></span>TikTok</div>
+            </div>
+            <div class="reel__bar"><i></i></div>
           </div>
         </div>
         <ul class="ticks"><li><svg class="ic ic--sm"><use href="#i-check"/></svg>Reels, Shorts and TikTok cuts</li><li><svg class="ic ic--sm"><use href="#i-check"/></svg>Captions and voice-over</li><li><svg class="ic ic--sm"><use href="#i-check"/></svg>Hooks tested in the first 3 s</li></ul>
@@ -655,7 +662,6 @@
   <div class="container">
     <div class="footer__top">
       <div class="footer__brand">
-        <a href="#" class="logo logo--light" aria-label="growthZ.ai home"><span>growth</span><svg class="logo__z" viewBox="2.6 2.6 22.8 24.8" aria-hidden="true"><path d="M5 5h17L6 25h17" fill="none" stroke="url(#gz-grad)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>.ai</span></a>
         <p>The end-to-end growth platform for teams that run paid ads.</p>
         <form class="news" onsubmit="event.preventDefault()"><label class="sr" for="news-email">Email</label><input id="news-email" type="email" placeholder="Get the weekly growth note"><button aria-label="Subscribe"><svg class="ic ic--sm"><use href="#i-arrow-right"/></svg></button></form>
         <div class="socials"><a href="#" aria-label="growthZ on Instagram" class="bl-tile"><svg class="bl"><use href="#b-instagram"/></svg></a><a href="#" aria-label="growthZ on LinkedIn" class="bl-tile"><svg class="bl"><use href="#b-linkedin"/></svg></a></div>
@@ -676,11 +682,19 @@
       <a href="#" class="ai-btn"><span class="bl-tile bl-tile--xs"><svg class="bl"><use href="#b-grok"/></svg></span>Grok</a>
     </div>
   </div>
-  <div class="footer__mark" aria-hidden="true"><span class="footer__word">growth<b>Z</b>.ai</span></div>
   <div class="container footer__legal">
     <span>© 2026 growthZ.ai</span>
     <span class="footer__links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a><a href="#">Cookies</a></span>
     <span class="status"><i></i>All systems normal</span>
+  </div>
+  <div class="container">
+    <div class="footer__globe" data-globe aria-hidden="true">
+      <canvas class="globe__canvas"></canvas>
+      <div class="globe__nodes"></div>
+      <div class="globe__brand">
+        <img class="globe__logo" src="assets/brand/growthz-logo-dark.png" alt="growthZ.ai">
+      </div>
+    </div>
   </div>
 </footer>
 
