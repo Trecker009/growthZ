@@ -345,47 +345,70 @@
   /* ======================= PLATFORM FLOW ======================= */
   function initFlow() {
     const map = $('[data-flowmap]'); if (!map || innerWidth <= 860) {
-      if (map) gsap.from($$('.fnode, .core', map), { opacity: 0, y: 24, stagger: 0.06, duration: 1, scrollTrigger: { trigger: map, start: 'top 85%', once: true } });
+      if (map) gsap.from($$('.fsrc, .fdst, .fjct, .bcard', map), { opacity: 0, y: 24, stagger: 0.05, duration: 1, scrollTrigger: { trigger: map, start: 'top 85%', once: true } });
       return;
     }
-    const inPaths = $$('.flow-in path', map), outPaths = $$('.flow-out path', map);
-    [...inPaths, ...outPaths].forEach(p => { const l = p.getTotalLength(); gsap.set(p, { strokeDasharray: l, strokeDashoffset: l }); });
-    const L = $$('.fnode--l', map), R = $$('.fnode--r', map), core = $('.core', map);
-    gsap.set([...L, ...R], { opacity: 0.25 });
-    gsap.set(core, { opacity: 0.3, scale: 0.86 });
+    const inPaths = $$('.flow-in path', map), outPaths = $$('.flow-out path', map), trunks = $$('.flow-trunk path', map);
+    [...inPaths, ...outPaths, ...trunks].forEach(p => { const l = p.getTotalLength(); gsap.set(p, { strokeDasharray: l, strokeDashoffset: l }); });
+    const L = $$('.fsrc', map), R = $$('.fdst', map), jcts = $$('.fjct', map), card = $('.bcard', map);
+    const jIn = jcts[0], jOut = jcts[1];
+    gsap.set(L, { opacity: 0, y: -12, scale: 0.8 });
+    gsap.set(R, { opacity: 0, y: 12, scale: 0.8 });
+    gsap.set(jcts, { opacity: 0, scale: 0.85 });
+    gsap.set(card, { opacity: 0, scale: 0.85 });
 
-    const tl = gsap.timeline({ scrollTrigger: { trigger: map, start: 'top 72%', end: 'center 42%', scrub: 1.4 } });
-    tl.to(L, { opacity: 1, x: 0, stagger: 0.08, duration: 0.4, ease: 'none' }, 0)
-      .to(inPaths, { strokeDashoffset: 0, stagger: 0.08, duration: 0.6, ease: 'none' }, 0.1)
-      .to(core, { opacity: 1, scale: 1, duration: 0.5, ease: 'none' }, 0.6)
-      .to(outPaths, { strokeDashoffset: 0, stagger: 0.08, duration: 0.6, ease: 'none' }, 0.95)
-      .to(R, { opacity: 1, stagger: 0.08, duration: 0.4, ease: 'none' }, 1.2);
+    const section = map.closest('.flow') || map;
+    section.classList.add('flow--pinned');
 
-    // node glow follows scroll progress
-    ScrollTrigger.create({ trigger: map, start: 'top 72%', end: 'center 42%', onUpdate: s => {
-      L.forEach((n, i) => n.classList.toggle('is-lit', s.progress > 0.05 + i * 0.06));
-      R.forEach((n, i) => n.classList.toggle('is-lit', s.progress > 0.72 + i * 0.05));
-    } });
-
-    // travelling pulses: products → brain → channels (constant motion = linear)
+    // travelling pulses: products → connect → brain → launch → channels (built once, run while pinned)
     const g = $('.flow-pulses', map), NS = 'http://www.w3.org/2000/svg';
     const pulses = gsap.timeline({ paused: true, repeat: -1 });
-    // each pulse fades in after leaving its node and out before arriving, so nothing pops
     const fade = { keyframes: { '0%': { opacity: 0 }, '14%': { opacity: 1 }, '84%': { opacity: 1 }, '100%': { opacity: 0 } } };
-    const addPulse = (p, fill, dur, delay) => {
-      const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 3.5); c.setAttribute('fill', fill); c.setAttribute('opacity', 0); g.appendChild(c);
+    const addPulse = (p, fill, dur, delay, r) => {
+      const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', r || 3.5); c.setAttribute('fill', fill); c.setAttribute('opacity', 0); g.appendChild(c);
       pulses.to(c, { motionPath: { path: p, align: p, alignOrigin: [0.5, 0.5] }, duration: dur, ease: 'none', repeat: -1, delay }, 0)
             .to(c, { ...fade, duration: dur, ease: 'none', repeat: -1, delay }, 0);
     };
-    inPaths.forEach((p, i) => addPulse(p, '#C9D4FF', 2.6, i * 0.42));
-    outPaths.forEach((p, i) => addPulse(p, '#E2C9FF', 2.4, 1.3 + i * 0.5));
+    inPaths.forEach((p, i) => addPulse(p, '#2F6BFF', 2.6, i * 0.42, 3));
+    addPulse(trunks[0], '#4B57E6', 0.6, 2.6, 3.5);
+    addPulse(trunks[1], '#7C4DEF', 0.6, 0.2, 4);
+    outPaths.forEach((p, i) => addPulse(p, '#8B5CF6', 2.4, 1.3 + i * 0.34, 3));
     gsap.set(g, { opacity: 0 });
-    ScrollTrigger.create({ trigger: map, start: 'center 60%', end: 'bottom top',
-      onEnter: () => { gsap.to(g, { opacity: 1, duration: 1 }); pulses.play(); }, onLeave: () => pulses.pause(),
-      onEnterBack: () => pulses.play(), onLeaveBack: () => { pulses.pause(); gsap.to(g, { opacity: 0, duration: 0.4 }); } });
-    gsap.to('.core-ring.r1', { scale: 1.06, opacity: 0.5, duration: 3, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-    gsap.to('.core-ring.r2', { scale: 1.08, duration: 4, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 0.6 });
-    gsap.to('.core__orb', { boxShadow: '0 0 0 16px rgba(91,69,255,.08), 0 0 110px 20px rgba(91,69,255,.55)', duration: 3, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+
+    // travelling pulses run only once the whole chain is built
+    let pulsesOn = false;
+    const setPulses = p => {
+      if (p > 0.9 && !pulsesOn) { pulsesOn = true; gsap.to(g, { opacity: 1, duration: 0.5 }); pulses.play(); }
+      else if (p <= 0.9 && pulsesOn) { pulsesOn = false; pulses.pause(); gsap.to(g, { opacity: 0, duration: 0.3 }); }
+    };
+
+    // PIN the section: screen locks while the three phases build on scroll,
+    // one after another, then releases to the next section.
+    const stage = map.closest('.flow__stage') || section;
+    const pinDist = () => '+=' + Math.round(Math.min(1700, Math.max(1100, innerHeight * 1.5)));
+    const tl = gsap.timeline({ scrollTrigger: {
+      trigger: stage, start: 'top top', end: pinDist, scrub: 1,
+      pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: self => setPulses(self.progress),
+      onLeaveBack: () => { pulsesOn = false; pulses.pause(); gsap.set(g, { opacity: 0 }); }
+    } });
+    // ── PHASE 1 · product services appear one by one, then flow into Connect ──
+    tl.addLabel('p1')
+      .to(L,       { opacity: 1, y: 0, scale: 1, stagger: 0.12, duration: 0.5, ease: 'back.out(1.5)' }, 'p1')
+      .to(inPaths, { strokeDashoffset: 0, stagger: 0.09, duration: 0.6, ease: 'power2.inOut' }, 'p1+=0.6')
+      .to(jIn,     { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, '>-0.1')
+    // ── PHASE 2 · Connect flows down into the growthZ brain ──
+      .addLabel('p2', '>+0.12')
+      .to(trunks[0], { strokeDashoffset: 0, duration: 0.45, ease: 'power2.inOut' }, 'p2')
+      .to(card,      { opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(1.4)' }, '>-0.1')
+    // ── PHASE 3 · brain launches into every ad platform ──
+      .addLabel('p3', '>+0.12')
+      .to(trunks[1], { strokeDashoffset: 0, duration: 0.45, ease: 'power2.inOut' }, 'p3')
+      .to(jOut,      { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, '>-0.1')
+      .to(outPaths,  { strokeDashoffset: 0, stagger: 0.08, duration: 0.6, ease: 'power2.inOut' }, '>-0.05')
+      .to(R,         { opacity: 1, y: 0, scale: 1, stagger: 0.1, duration: 0.5, ease: 'back.out(1.5)' }, '<0.2')
+      .to({}, { duration: 0.5 }); // hold fully-built before unpinning
+    gsap.to('.bcard__orb', { boxShadow: '0 0 0 12px rgba(91,69,255,.08), 0 0 80px 14px rgba(91,69,255,.55)', duration: 3, repeat: -1, yoyo: true, ease: 'sine.inOut' });
   }
 
   /* ======================= PRODUCT EXPLORER ======================= */
