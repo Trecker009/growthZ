@@ -382,32 +382,36 @@
       else if (p <= 0.9 && pulsesOn) { pulsesOn = false; pulses.pause(); gsap.to(g, { opacity: 0, duration: 0.3 }); }
     };
 
-    // PIN the section: screen locks while the three phases build on scroll,
-    // one after another, then releases to the next section.
     const stage = map.closest('.flow__stage') || section;
-    const pinDist = () => '+=' + Math.round(Math.min(1700, Math.max(1100, innerHeight * 1.5)));
+
+    // ── PHASE 1 reveals AS THE SECTION ENTERS (not pinned) — the build begins the
+    //    moment the graph appears, so there is no blank wait before it pins. ──
+    gsap.timeline({ scrollTrigger: {
+      trigger: stage, start: 'top 82%', end: 'top top', scrub: 0.6, invalidateOnRefresh: true
+    } })
+      .to(L,       { opacity: 1, y: 0, scale: 1, stagger: 0.08, duration: 0.5, ease: 'back.out(1.5)' }, 0)
+      .to(inPaths, { strokeDashoffset: 0, stagger: 0.07, duration: 0.55, ease: 'power2.inOut' }, 0.35)
+      .to(jIn,     { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, '>-0.12');
+
+    // PIN the section once it reaches the top: brain + launch build while locked, then release.
+    const pinDist = () => '+=' + Math.round(Math.min(1500, Math.max(900, innerHeight * 1.2)));
     const tl = gsap.timeline({ scrollTrigger: {
-      trigger: stage, start: 'top top', end: pinDist, scrub: 1,
+      trigger: stage, start: 'top top', end: pinDist, scrub: 0.6,
       pin: true, anticipatePin: 1, invalidateOnRefresh: true,
       onUpdate: self => setPulses(self.progress),
       onLeaveBack: () => { pulsesOn = false; pulses.pause(); gsap.set(g, { opacity: 0 }); }
     } });
-    // ── PHASE 1 · product services appear one by one, then flow into Connect ──
-    tl.addLabel('p1')
-      .to(L,       { opacity: 1, y: 0, scale: 1, stagger: 0.12, duration: 0.5, ease: 'back.out(1.5)' }, 'p1')
-      .to(inPaths, { strokeDashoffset: 0, stagger: 0.09, duration: 0.6, ease: 'power2.inOut' }, 'p1+=0.6')
-      .to(jIn,     { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, '>-0.1')
     // ── PHASE 2 · Connect flows down into the growthZ brain ──
-      .addLabel('p2', '>+0.12')
-      .to(trunks[0], { strokeDashoffset: 0, duration: 0.45, ease: 'power2.inOut' }, 'p2')
-      .to(card,      { opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(1.4)' }, '>-0.1')
+    tl.addLabel('p2')
+      .to(trunks[0], { strokeDashoffset: 0, duration: 0.5, ease: 'power2.inOut' }, 'p2')
+      .to(card,      { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.4)' }, '>-0.1')
     // ── PHASE 3 · brain launches into every ad platform ──
-      .addLabel('p3', '>+0.12')
-      .to(trunks[1], { strokeDashoffset: 0, duration: 0.45, ease: 'power2.inOut' }, 'p3')
+      .addLabel('p3', '>+0.15')
+      .to(trunks[1], { strokeDashoffset: 0, duration: 0.5, ease: 'power2.inOut' }, 'p3')
       .to(jOut,      { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, '>-0.1')
       .to(outPaths,  { strokeDashoffset: 0, stagger: 0.08, duration: 0.6, ease: 'power2.inOut' }, '>-0.05')
       .to(R,         { opacity: 1, y: 0, scale: 1, stagger: 0.1, duration: 0.5, ease: 'back.out(1.5)' }, '<0.2')
-      .to({}, { duration: 0.5 }); // hold fully-built before unpinning
+      .to({}, { duration: 0.4 }); // brief hold fully-built before unpinning
     gsap.to('.bcard__orb', { boxShadow: '0 0 0 12px rgba(91,69,255,.08), 0 0 80px 14px rgba(91,69,255,.55)', duration: 3, repeat: -1, yoyo: true, ease: 'sine.inOut' });
   }
 
