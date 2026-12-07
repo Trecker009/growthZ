@@ -378,8 +378,8 @@
     // travelling pulses run only once the whole chain is built
     let pulsesOn = false;
     const setPulses = p => {
-      if (p > 0.9 && !pulsesOn) { pulsesOn = true; gsap.to(g, { opacity: 1, duration: 0.5 }); pulses.play(); }
-      else if (p <= 0.9 && pulsesOn) { pulsesOn = false; pulses.pause(); gsap.to(g, { opacity: 0, duration: 0.3 }); }
+      if (p > 0.82 && !pulsesOn) { pulsesOn = true; gsap.to(g, { opacity: 1, duration: 0.3 }); pulses.play(); }
+      else if (p <= 0.82 && pulsesOn) { pulsesOn = false; pulses.pause(); gsap.to(g, { opacity: 0, duration: 0.25 }); }
     };
 
     const stage = map.closest('.flow__stage') || section;
