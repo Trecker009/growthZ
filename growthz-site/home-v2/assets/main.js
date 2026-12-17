@@ -417,202 +417,150 @@
 
   /* ======================= PRODUCT EXPLORER ======================= */
   function initExplorer(staticMode = false) {
-    const items = $$('.xitem'), demos = $$('.demo');
-    if (!items.length) return;
-    let current = 'genius', demoTl, playheadTw, isAnimating = false, queuedKey = null;
+    const tabs = $$('.xtab');
+    const stage = $('.xstage');
+    if (!tabs.length || !stage) return;
+    const order = tabs.map(t => t.dataset.ex);
+    let current = order[0], demoTl, playheadTw, autoTimer, auto = true, inView = false, hovering = false, started = false;
 
+    const groupOf = key => tabs.find(t => t.dataset.ex === key)?.dataset.group || 'create';
+
+    // active tab + its info text + its demo, and recolor the stage/tab accent by group
+    const setActive = key => {
+      current = key;
+      tabs.forEach(t => { const on = t.dataset.ex === key; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+      $$('.xinfo').forEach(x => x.classList.toggle('is-active', x.dataset.info === key));
+      $$('.demo').forEach(d => d.classList.toggle('is-active', d.dataset.demo === key));
+      stage.setAttribute('data-group', groupOf(key));
+    };
+
+    // Per-product entrance animation; schedules the next product on complete.
     const playDemo = key => {
       demoTl?.kill();
       playheadTw?.kill();
       const d = $(`.demo[data-demo="${key}"]`);
+      if (!d) return;
       if (staticMode) {
+        gsap.set(d, { clearProps: 'all' });
         $$('[data-count]', d).forEach(el => countUp(el));
-        if (key === 'hawkeye') $('.ring__fg', d).style.strokeDashoffset = 14;
+        if (key === 'hawkeye') { const fg = $('.ring__fg', d); if (fg) fg.style.strokeDashoffset = 14; }
+        $('.phone__video', d)?.play().catch(() => {});
         return;
       }
-      isAnimating = true;
-      const tl = gsap.timeline({
-        defaults: { ease: 'gz' },
-        onComplete: () => {
-          isAnimating = false;
-          if (queuedKey && queuedKey !== current) {
-            const nextKey = queuedKey;
-            queuedKey = null;
-            performSelect(nextKey);
-          } else {
-            queuedKey = null;
-            runProg();
-          }
-        }
-      });
-      // Vertical faded page-turn entrance on the sticky right stage (explicit fromTo so re-runs always land at opacity: 1)
+      const tl = gsap.timeline({ defaults: { ease: 'gz' } });
+      // text column rises in alongside the demo
+      const info = $(`.xinfo[data-info="${key}"]`);
+      if (info) tl.fromTo($$('.xinfo__eyebrow, .xinfo__title, .xinfo__desc', info), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.06 }, 0);
+      // faded entrance of the demo card
       tl.fromTo(d,
-        { opacity: 0, y: 28, rotateX: -12, transformOrigin: '50% 0%', filter: 'blur(4px)' },
-        { opacity: 1, y: 0, rotateX: 0, filter: 'blur(0px)', duration: 0.72 }, 0);
-      tl.fromTo($$('.demo__head, .brief, .brief__chips', d), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.65, stagger: 0.05 }, 0.08);
+        { opacity: 0, y: 28, rotateX: -10, transformOrigin: '50% 0%', filter: 'blur(4px)' },
+        { opacity: 1, y: 0, rotateX: 0, filter: 'blur(0px)', duration: 0.7 }, 0.05);
+      tl.fromTo($$('.demo__head, .brief, .brief__chips', d), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.05 }, 0.12);
       if (key === 'genius') {
-        tl.fromTo($$('.scored li', d), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.65, stagger: 0.07 }, 0.22)
-          .fromTo($$('.scored em i', d), { scaleX: 0 }, { scaleX: (i, el) => +getComputedStyle(el).getPropertyValue('--w') || 1, duration: 0.9, stagger: 0.07 }, 0.38);
+        tl.fromTo($$('.scored li', d), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.07 }, 0.22)
+          .fromTo($$('.scored em i', d), { scaleX: 0 }, { scaleX: (i, el) => +getComputedStyle(el).getPropertyValue('--w') || 1, duration: 0.85, stagger: 0.07 }, 0.38);
       }
       if (key === 'rainbow') {
-        tl.fromTo($$('.ad', d), { clipPath: 'inset(100% 0% 0% 0% round 14px)', y: 18 }, { clipPath: 'inset(0% 0% 0% 0% round 14px)', y: 0, duration: 0.95, stagger: 0.1, ease: 'gzio' }, 0.15)
-          .fromTo($$('.ad b, .ad__cta', d), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.65, stagger: 0.05 }, 0.55);
+        tl.fromTo($$('.ad', d), { clipPath: 'inset(100% 0% 0% 0% round 14px)', y: 18 }, { clipPath: 'inset(0% 0% 0% 0% round 14px)', y: 0, duration: 0.9, stagger: 0.1, ease: 'gzio' }, 0.15)
+          .fromTo($$('.ad b, .ad__cta', d), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.05 }, 0.55);
       }
       if (key === 'opus') {
         const ph = $('.playhead', d), wave = $('.timeline__wave', d), pvid = $('.phone__video', d);
         pvid?.play().catch(() => {});
-        tl.fromTo($$('.phone', d), { opacity: 0, y: 26, rotate: -3 }, { opacity: 1, y: 0, rotate: 0, duration: 0.85 }, 0.1)
+        tl.fromTo($$('.phone', d), { opacity: 0, y: 26, rotate: -3 }, { opacity: 1, y: 0, rotate: 0, duration: 0.8 }, 0.1)
           .fromTo($$('.seg', d), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.07 }, 0.22)
           .fromTo($$('.opus__list li', d), { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.6, stagger: 0.07 }, 0.35)
           .add(() => {
-            playheadTw = gsap.fromTo(ph, { x: 0 }, { x: () => wave.clientWidth - 2, duration: 6, ease: 'none', repeat: -1 });
+            if (wave) playheadTw = gsap.fromTo(ph, { x: 0 }, { x: () => wave.clientWidth - 2, duration: 6, ease: 'none', repeat: -1 });
           }, 0.55);
       }
       if (key === 'wildcard') {
         const n = $('[data-count]', d);
-        tl.fromTo($$('.split i', d), { scaleX: 0 }, { scaleX: 1, duration: 0.9, stagger: 0.07, ease: 'gzio' }, 0.18)
+        tl.fromTo($$('.split i', d), { scaleX: 0 }, { scaleX: 1, duration: 0.85, stagger: 0.07, ease: 'gzio' }, 0.18)
           .fromTo($$('.plan__rows li', d), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.06 }, 0.28)
           .add(() => countUp(n, 1.2), 0.15);
       }
       if (key === 'thrive') {
-        tl.fromTo($$('.rules li', d), { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.75, stagger: 0.09 }, 0.15)
-          .fromTo($$('.log', d), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.75 }, 0.45);
+        tl.fromTo($$('.rules li', d), { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.7, stagger: 0.09 }, 0.15)
+          .fromTo($$('.log', d), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7 }, 0.45);
       }
       if (key === 'hawkeye') {
         const fg = $('.ring__fg', d);
-        tl.fromTo(fg, { strokeDashoffset: 100 }, { strokeDashoffset: 14, duration: 1.3, ease: 'gzio' }, 0.15)
+        tl.fromTo(fg, { strokeDashoffset: 100 }, { strokeDashoffset: 14, duration: 1.2, ease: 'gzio' }, 0.15)
           .add(() => countUp($('.ring__num [data-count]', d), 1.3), 0.15)
-          .fromTo($$('.inputs li', d), { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.65, stagger: 0.07 }, 0.28)
-          .fromTo($$('.inputs em i', d), { scaleX: 0 }, { scaleX: (i, el) => +getComputedStyle(el).getPropertyValue('--w') || 1, duration: 0.9, stagger: 0.07 }, 0.4);
+          .fromTo($$('.inputs li', d), { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.6, stagger: 0.07 }, 0.28)
+          .fromTo($$('.inputs em i', d), { scaleX: 0 }, { scaleX: (i, el) => +getComputedStyle(el).getPropertyValue('--w') || 1, duration: 0.85, stagger: 0.07 }, 0.4);
       }
       demoTl = tl;
     };
 
-    let pending;
-    const performSelect = (key, focus = false) => {
-      if (key === current && !focus) return;
-      const prev = $(`.demo[data-demo="${current}"]`);
-      current = key;
-      items.forEach(it => { const on = it.dataset.ex === key; it.classList.toggle('is-active', on); it.setAttribute('aria-selected', on); });
-      if (staticMode) { demos.forEach(d => d.classList.toggle('is-active', d.dataset.demo === key)); playDemo(key); return; }
-      progTw?.kill();
-      pending?.kill();
-      if (prev && prev.dataset.demo !== key) {
-        gsap.to(prev, {
-          opacity: 0, y: -24, rotateX: 12, transformOrigin: '50% 100%', filter: 'blur(4px)',
-          duration: 0.42, ease: 'gzio', overwrite: true,
-          onComplete: () => {
-            if (prev.dataset.demo === current) return; // user came back mid-fade
-            prev.classList.remove('is-active');
-            gsap.set(prev, { clearProps: 'filter,transform,opacity' });
-          }
-        });
-      }
-      const next = $(`.demo[data-demo="${key}"]`);
-      next.classList.add('is-active');
-      gsap.set(next, { opacity: 0 });
-      isAnimating = true;
-      pending = gsap.delayedCall(0.18, () => playDemo(key));
+    // One continuous loading bar spanning the whole tab row: a single fill that
+    // grows left→right with global scroll progress — no gaps between tabs.
+    const xtabs = $('.xtabs');
+    const progTrack = document.createElement('i');
+    progTrack.className = 'xtabs__track';
+    const progFill = document.createElement('i');
+    progFill.className = 'xtabs__fill';
+    progTrack.appendChild(progFill);
+    if (xtabs) xtabs.appendChild(progTrack);
+    const setProgAll = p => gsap.set(progFill, { scaleX: Math.max(0, Math.min(1, p)) });
+
+    // switch to a product tab + play its entrance demo
+    const activate = key => {
+      if (key === current && started) return;
+      setActive(key);
+      playDemo(key);
     };
 
-    // Gate transitions: never cut off the active service animation mid-flight
-    const select = (key, focus = false) => {
-      if (key === current && !focus) return;
-      if (!staticMode && isAnimating && !focus) {
-        queuedKey = key;
-        return;
-      }
-      queuedKey = null;
-      performSelect(key, focus);
-    };
+    const pre = params.get('ex');
+    if (pre && order.includes(pre)) current = pre;
+    setActive(current);
 
-    // Auto-advance: 7 s per product after the on-state animation finishes.
-    const progs = items.map(it => { const p = document.createElement('i'); p.className = 'xitem__prog'; it.appendChild(p); return p; });
-    let auto = !staticMode && !compact(), inView = false, hovering = false, progTw;
-    function runProg() {
-      if (staticMode) return;
-      progTw?.kill();
-      const k = items.findIndex(it => it.dataset.ex === current);
-      progs.forEach((p, j) => gsap.set(p, { scaleY: !auto && j === k ? 1 : 0 }));
-      if (!auto || isAnimating) return;
-      progTw = gsap.fromTo(progs[k], { scaleY: 0 }, {
-        scaleY: 1, duration: 7, ease: 'none', paused: !inView || hovering,
-        onComplete: () => select(items[(k + 1) % items.length].dataset.ex)
-      });
-    }
-    const syncProg = () => progTw && (inView && !hovering ? progTw.resume() : progTw.pause());
-    const stopAuto = () => { if (!auto) return; auto = false; runProg(); };
-
-    items.forEach((it, i) => {
-      it.addEventListener('click', () => { stopAuto(); select(it.dataset.ex); });
-      it.addEventListener('keydown', e => {
-        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-          e.preventDefault(); stopAuto();
-          const n = items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length];
-          n.focus(); select(n.dataset.ex);
+    // tabs stay clickable / keyboard-navigable (scroll syncs them back on desktop)
+    const goTo = key => { activate(key); if (!compact() && pinST) { const i = order.indexOf(key); const y = pinST.start + ((i + 0.5) / order.length) * (pinST.end - pinST.start); lenis ? lenis.scrollTo(y, { duration: 1 }) : scrollTo({ top: y, behavior: 'smooth' }); } };
+    let pinST = null;
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { if (t.dataset.ex !== current) goTo(t.dataset.ex); });
+      t.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+          n.focus(); goTo(n.dataset.ex);
         }
       });
     });
-    const pre = params.get('ex');
-    let hasPlayedInitial = false;
-    if (pre && $(`.demo[data-demo="${pre}"]`)) { auto = false; hasPlayedInitial = true; performSelect(pre, true); }
+
     if (staticMode) { playDemo(current); return; }
 
-    const grid = $('.explorer__grid');
-    grid.addEventListener('mouseenter', () => { hovering = true; syncProg(); });
-    grid.addEventListener('mouseleave', () => { hovering = false; syncProg(); });
-    grid.addEventListener('focusin', () => { hovering = true; syncProg(); });
-    grid.addEventListener('focusout', () => { hovering = false; syncProg(); });
-    ScrollTrigger.create({ trigger: '.explorer__grid', start: 'top 65%', end: 'bottom 35%', onToggle: s => { inView = s.isActive; syncProg(); } });
-    ScrollTrigger.create({ trigger: '.explorer__stage', start: 'top 78%', once: true, onEnter: () => { if (!hasPlayedInitial) { hasPlayedInitial = true; playDemo(current); } } });
+    // entrance reveal — opacity only (no transforms: .xwrap gets pinned, and a
+    // lingering translate on its children would offset the tabs over the stage)
+    gsap.fromTo('.xtabs .xtab', { opacity: 0 }, { opacity: 1, duration: 0.6, stagger: 0.05, ease: 'gz', scrollTrigger: { trigger: '.xwrap', start: 'top 86%', once: true } });
+    gsap.fromTo('.xstage', { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'gz', scrollTrigger: { trigger: '.xwrap', start: 'top 86%', once: true } });
 
-    // Desktop scroll-driven left column: vertical faded page-turn on product tabs
-    // while right stage stays sticky and switches only once active animation completes.
     if (!compact()) {
-      const updatePageTurn = () => {
-        const focalY = innerHeight * 0.45;
-        const span = innerHeight * 0.44;
-        items.forEach(it => {
-          const r = it.getBoundingClientRect();
-          const centerY = r.top + r.height * 0.5;
-          const d = Math.max(-1, Math.min(1, (centerY - focalY) / span));
-          const absD = Math.abs(d);
-          const active = it.classList.contains('is-active');
-          const rot = active ? -d * 5 : -d * 18;
-          const op = active ? Math.max(0.92, 1 - absD * 0.12) : Math.max(0.32, 1 - absD * 0.65);
-          const sc = active ? 1 : 1 - absD * 0.045;
-          gsap.set(it, {
-            rotateX: rot,
-            opacity: op,
-            scale: sc,
-            y: d * 10,
-            transformOrigin: d >= 0 ? '50% 0%' : '50% 100%'
-          });
-        });
-      };
-
-      ScrollTrigger.create({
-        trigger: '.explorer__list',
-        start: 'top bottom',
-        end: 'bottom top',
-        onUpdate: updatePageTurn
+      // Pin the section and step through each product on scroll; each demo's
+      // entrance animation fires as its segment is reached.
+      const n = order.length;
+      const pinDist = () => Math.round(innerHeight * 0.5 * n);
+      let idx = -1;
+      pinST = ScrollTrigger.create({
+        trigger: '.xwrap',
+        start: 'top top+=80',
+        end: () => '+=' + pinDist(),
+        pin: '.xwrap',
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: self => {
+          const p = self.progress;
+          const i = Math.min(n - 1, Math.floor(p * n));
+          if (i !== idx) { idx = i; activate(order[i]); started = true; }
+          setProgAll(p); // one continuous fill across the whole tab row
+        }
       });
-
-      items.forEach(it => {
-        ScrollTrigger.create({
-          trigger: it,
-          start: 'top 52%',
-          end: 'bottom 42%',
-          onEnter: () => select(it.dataset.ex),
-          onEnterBack: () => select(it.dataset.ex)
-        });
-      });
-
-      updatePageTurn();
     } else {
-      gsap.from('.xitem', { opacity: 0, y: 20, duration: 0.9, stagger: 0.06, scrollTrigger: { trigger: '.explorer__list', start: 'top 84%', once: true } });
+      // tablet: play the first demo when it scrolls into view; taps switch
+      ScrollTrigger.create({ trigger: '.xstage', start: 'top 78%', once: true, onEnter: () => { started = true; playDemo(current); } });
     }
-    gsap.from('.stage', { opacity: 0, y: 40, scale: 0.98, duration: 1.1, scrollTrigger: { trigger: '.explorer__stage', start: 'top 85%', once: true } });
   }
 
   /* ======================= RAINBOW + OPUS ======================= */

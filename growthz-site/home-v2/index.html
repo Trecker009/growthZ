@@ -336,29 +336,79 @@
 <!-- ============ 5 · PRODUCT EXPLORER (white) ============ -->
 <section class="explorer tone-white" id="explorer">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head section-head--center">
       <p class="eyebrow"><i class="dot dot--blue"></i>The suite</p>
       <h2 class="h2 two-tone" data-split-lines>Six products, <span>grouped by what they do.</span> <em class="serif">Start with one.</em></h2>
     </div>
-    <div class="explorer__grid">
-      <div class="explorer__list" role="tablist" aria-label="Products">
-        <p class="explorer__group"><i class="dot dot--blue"></i>Create</p>
-        <button class="xitem is-active" role="tab" aria-selected="true" data-ex="genius"><span class="p-ic"><img src="assets/products/genius.png" alt="Genius"></span><span class="xitem__txt"><small>Genius</small><b>Generative ad copy</b><span>Headlines, primary text and CTAs — scored before you spend.</span></span><svg class="ic ic--sm xitem__arrow"><use href="#i-arrow-right"/></svg><i class="xitem__bar"></i></button>
-        <button class="xitem" role="tab" aria-selected="false" data-ex="rainbow"><span class="p-ic"><img src="assets/products/rainbow.png" alt="Rainbow"></span><span class="xitem__txt"><small>Rainbow</small><b>Image generation</b><span>Every size, every channel, on brand. Also sold standalone.</span></span><svg class="ic ic--sm xitem__arrow"><use href="#i-arrow-right"/></svg><i class="xitem__bar"></i></button>
-        <button class="xitem" role="tab" aria-selected="false" data-ex="opus"><span class="p-ic"><img src="assets/products/opus.png" alt="Opus"></span><span class="xitem__txt"><small>Opus</small><b>Video generation</b><span>Reels, Shorts and TikTok cuts from your winning statics.</span></span><svg class="ic ic--sm xitem__arrow"><use href="#i-arrow-right"/></svg><i class="xitem__bar"></i></button>
-        <p class="explorer__group"><i class="dot dot--green"></i>Run</p>
-        <button class="xitem" role="tab" aria-selected="false" data-ex="wildcard"><span class="p-ic"><img src="assets/products/wildcard.png" alt="Wildcard"></span><span class="xitem__txt"><small>Wildcard</small><b>Campaign launch</b><span>Builds structure, sets budget and launches across channels in one go.</span></span><svg class="ic ic--sm xitem__arrow"><use href="#i-arrow-right"/></svg><i class="xitem__bar"></i></button>
-        <button class="xitem" role="tab" aria-selected="false" data-ex="thrive"><span class="p-ic"><img src="assets/products/thrive.png" alt="Thrive"></span><span class="xitem__txt"><small>Thrive</small><b>Always-on automation</b><span>Rules and agents that pause the tired, push the winners — and ask first.</span></span><svg class="ic ic--sm xitem__arrow"><use href="#i-arrow-right"/></svg><i class="xitem__bar"></i></button>
-        <p class="explorer__group"><i class="dot dot--amber"></i>Measure</p>
-        <button class="xitem" role="tab" aria-selected="false" data-ex="hawkeye"><span class="p-ic"><img src="assets/products/hawkeye.png" alt="Hawkeye"></span><span class="xitem__txt"><small>Hawkeye</small><b>All-in-one dashboard</b><span>Spend, ROAS and revenue, scored from campaign up to portfolio.</span></span><svg class="ic ic--sm xitem__arrow"><use href="#i-arrow-right"/></svg><i class="xitem__bar"></i></button>
+    <div class="xwrap">
+    <div class="xtabs" role="tablist" aria-label="Products">
+        <button class="xtab is-active" role="tab" aria-selected="true" tabindex="0" data-ex="genius" data-group="create">
+          <span class="xtab__ic p-ic"><img src="assets/products/genius.png" alt="Genius"></span>
+          <span class="xtab__label">Genius</span>
+          <i class="xtab__prog"></i>
+        </button>
+        <button class="xtab" role="tab" aria-selected="false" tabindex="-1" data-ex="rainbow" data-group="create">
+          <span class="xtab__ic p-ic"><img src="assets/products/rainbow.png" alt="Rainbow"></span>
+          <span class="xtab__label">Rainbow</span>
+          <i class="xtab__prog"></i>
+        </button>
+        <button class="xtab" role="tab" aria-selected="false" tabindex="-1" data-ex="opus" data-group="create">
+          <span class="xtab__ic p-ic"><img src="assets/products/opus.png" alt="Opus"></span>
+          <span class="xtab__label">Opus</span>
+          <i class="xtab__prog"></i>
+        </button>
+        <button class="xtab" role="tab" aria-selected="false" tabindex="-1" data-ex="wildcard" data-group="run">
+          <span class="xtab__ic p-ic"><img src="assets/products/wildcard.png" alt="Wildcard"></span>
+          <span class="xtab__label">Wildcard</span>
+          <i class="xtab__prog"></i>
+        </button>
+        <button class="xtab" role="tab" aria-selected="false" tabindex="-1" data-ex="thrive" data-group="run">
+          <span class="xtab__ic p-ic"><img src="assets/products/thrive.png" alt="Thrive"></span>
+          <span class="xtab__label">Thrive</span>
+          <i class="xtab__prog"></i>
+        </button>
+        <button class="xtab" role="tab" aria-selected="false" tabindex="-1" data-ex="hawkeye" data-group="measure">
+          <span class="xtab__ic p-ic"><img src="assets/products/hawkeye.png" alt="Hawkeye"></span>
+          <span class="xtab__label">Hawkeye</span>
+          <i class="xtab__prog"></i>
+        </button>
+    </div>
+    <div class="xstage" data-group="create">
+      <div class="xstage__text">
+          <div class="xinfo is-active" data-info="genius">
+            <p class="xinfo__eyebrow">Genius · Create</p>
+            <h3 class="xinfo__title">Generative ad copy</h3>
+            <p class="xinfo__desc">Headlines, primary text and CTAs — scored before you spend.</p>
+          </div>
+          <div class="xinfo" data-info="rainbow">
+            <p class="xinfo__eyebrow">Rainbow · Create</p>
+            <h3 class="xinfo__title">Image generation</h3>
+            <p class="xinfo__desc">Every size, every channel, on brand. Also sold standalone.</p>
+          </div>
+          <div class="xinfo" data-info="opus">
+            <p class="xinfo__eyebrow">Opus · Create</p>
+            <h3 class="xinfo__title">Video generation</h3>
+            <p class="xinfo__desc">Reels, Shorts and TikTok cuts from your winning statics.</p>
+          </div>
+          <div class="xinfo" data-info="wildcard">
+            <p class="xinfo__eyebrow">Wildcard · Run</p>
+            <h3 class="xinfo__title">Campaign launch</h3>
+            <p class="xinfo__desc">Builds structure, sets budget and launches across channels in one go.</p>
+          </div>
+          <div class="xinfo" data-info="thrive">
+            <p class="xinfo__eyebrow">Thrive · Run</p>
+            <h3 class="xinfo__title">Always-on automation</h3>
+            <p class="xinfo__desc">Rules and agents that pause the tired, push the winners — and ask first.</p>
+          </div>
+          <div class="xinfo" data-info="hawkeye">
+            <p class="xinfo__eyebrow">Hawkeye · Measure</p>
+            <h3 class="xinfo__title">All-in-one dashboard</h3>
+            <p class="xinfo__desc">Spend, ROAS and revenue, scored from campaign up to portfolio.</p>
+          </div>
       </div>
-
-      <div class="explorer__stage">
-        <div class="stage">
-          <div class="stage__glow" aria-hidden="true"></div>
-
-          <!-- Genius -->
-          <div class="demo is-active" data-demo="genius" role="tabpanel">
+      <div class="xstage__demo">
+        <div class="stage__glow" aria-hidden="true"></div>
+          <div class="demo" data-demo="genius" role="tabpanel">
             <div class="demo__head"><span class="mono">Genius · Brief</span><span class="pill pill--blue">20 variants, scored</span></div>
             <div class="brief"><svg class="ic ic--sm"><use href="#i-sparkles"/></svg><span>Launch our vitamin C serum to women 25–40. Bold, warm, under 40 characters.</span></div>
             <div class="brief__chips"><span>Tone · Bold</span><span>Audience · Women 25–40</span><span>Meta + Google</span></div>
@@ -369,8 +419,6 @@
               <li><span>Best serum for all skin types.</span><em><i style="--w:.52"></i></em><b class="s-lo">52</b></li>
             </ul>
           </div>
-
-          <!-- Rainbow -->
           <div class="demo" data-demo="rainbow" role="tabpanel">
             <div class="demo__head"><span class="mono">Rainbow · Brand kit applied</span><span class="pill pill--violet">1:1 · 4:5 · 9:16</span></div>
             <div class="rb-grid">
@@ -379,8 +427,6 @@
               <div class="ad ad--c"><span class="ad__brand">lumé</span><b>Your 7am<br>glow.</b><span class="ad__cta">Swipe up</span><i class="ad__shape"></i><span class="ad__size">9:16</span></div>
             </div>
           </div>
-
-          <!-- Opus -->
           <div class="demo" data-demo="opus" role="tabpanel">
             <div class="demo__head"><span class="mono">Opus · 15 s reel</span><span class="pill pill--coral">Reels · Shorts · TikTok</span></div>
             <div class="opus">
@@ -392,8 +438,6 @@
               </div>
             </div>
           </div>
-
-          <!-- Wildcard -->
           <div class="demo" data-demo="wildcard" role="tabpanel">
             <div class="demo__head"><span class="mono">Wildcard · Launch plan</span><span class="pill pill--green">Ready to launch</span></div>
             <div class="plan">
@@ -408,8 +452,6 @@
               <div class="plan__go"><span><svg class="ic ic--sm"><use href="#i-shield-check"/></svg>Asks before going live</span><span class="btn btn--primary btn--sm">Review &amp; go live</span></div>
             </div>
           </div>
-
-          <!-- Thrive -->
           <div class="demo" data-demo="thrive" role="tabpanel">
             <div class="demo__head"><span class="mono">Thrive · Rules</span><span class="pill pill--teal">3 active</span></div>
             <ul class="rules">
@@ -422,8 +464,6 @@
               <p><svg class="ic ic--sm"><use href="#i-trending-up"/></svg>Google PMax budget +20% · 08:15<button class="undo"><svg class="ic ic--xs"><use href="#i-undo-2"/></svg>Undo</button></p>
             </div>
           </div>
-
-          <!-- Hawkeye -->
           <div class="demo" data-demo="hawkeye" role="tabpanel">
             <div class="demo__head"><span class="mono">Hawkeye · Portfolio score</span><span class="pill pill--amber">Weekly report ready</span></div>
             <div class="score-wrap">
@@ -437,8 +477,8 @@
             </div>
             <p class="score-note">Rolls up campaign → channel → portfolio across Google, Meta, Reddit, LinkedIn, Snapchat and TikTok.</p>
           </div>
-        </div>
       </div>
+    </div>
     </div>
   </div>
 </section>
