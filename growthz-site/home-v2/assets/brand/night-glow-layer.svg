@@ -1,0 +1,28 @@
+<svg width="632" height="356" viewBox="0 0 632 356" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="ngl_blur" x="-400" y="-120" width="1520" height="920" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+      <feGaussianBlur stdDeviation="57.6976" result="blur"/>
+    </filter>
+    <radialGradient id="ngl_radial" cx="0" cy="0" r="1" gradientTransform="matrix(289.293 458.153 -653.154 228.381 238.256 150.409)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#002642"/>
+      <stop offset="0.499343" stop-color="#0095FF"/>
+      <stop offset="0.649235" stop-color="#FFF2DC"/>
+    </radialGradient>
+    <linearGradient id="ngl_fade" x1="0" y1="0" x2="0" y2="356" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="white" stop-opacity="0"/>
+      <stop offset="0.16" stop-color="white" stop-opacity="0.35"/>
+      <stop offset="0.38" stop-color="white" stop-opacity="1"/>
+      <stop offset="1" stop-color="white" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="ngl_mask" maskUnits="userSpaceOnUse" x="0" y="0" width="632" height="356">
+      <rect width="632" height="356" fill="url(#ngl_fade)"/>
+    </mask>
+  </defs>
+  <g mask="url(#ngl_mask)">
+    <g filter="url(#ngl_blur)">
+      <ellipse cx="359" cy="424" rx="579" ry="261" fill="url(#ngl_radial)"/>
+    </g>
+  </g>
+</svg>

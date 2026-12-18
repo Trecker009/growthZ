@@ -1,0 +1,23 @@
+<svg width="632" height="490" viewBox="0 0 632 490" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="ngh_blur" x="-400" y="-40" width="1520" height="940" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+      <feGaussianBlur stdDeviation="57.6976" result="blur"/>
+    </filter>
+    <radialGradient id="ngh_radial" cx="0" cy="0" r="1" gradientTransform="matrix(289.293 458.153 -653.154 228.381 238.256 150.409)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#002642"/>
+      <stop offset="0.499343" stop-color="#0095FF"/>
+      <stop offset="0.649235" stop-color="#FFF2DC"/>
+    </radialGradient>
+    <clipPath id="ngh_clip">
+      <rect width="632" height="490" fill="#fff"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#ngh_clip)">
+    <rect width="632" height="490" fill="#11172C"/>
+    <g filter="url(#ngh_blur)">
+      <ellipse cx="359" cy="424" rx="579" ry="261" fill="url(#ngh_radial)"/>
+    </g>
+  </g>
+</svg>

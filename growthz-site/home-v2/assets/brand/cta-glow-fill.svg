@@ -1,0 +1,24 @@
+<svg width="319" height="91" viewBox="0 0 319 91" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="cta_blur" x="-90" y="-80" width="640" height="420" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+      <feGaussianBlur stdDeviation="30.5" result="blur"/>
+    </filter>
+    <radialGradient id="cta_radial" cx="0" cy="0" r="1" gradientTransform="matrix(269.556 252.911 -360.63 320.152 49.123 -151.129)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#002642"/>
+      <stop offset="0.443335" stop-color="#0095FF"/>
+      <stop offset="0.93112" stop-color="#2F8CF5"/>
+      <stop offset="0.988076" stop-color="#FFF2DC"/>
+    </radialGradient>
+    <clipPath id="cta_clip">
+      <rect width="319" height="91" fill="#fff"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#cta_clip)">
+    <rect width="319" height="91" fill="#111A30"/>
+    <g filter="url(#cta_blur)">
+      <ellipse cx="228.21" cy="129.229" rx="233" ry="120.701" transform="rotate(-11.3598 228.21 129.229)" fill="url(#cta_radial)"/>
+    </g>
+  </g>
+</svg>
